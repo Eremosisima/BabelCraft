@@ -238,8 +238,8 @@ def main() -> int:
     conv = babelcraft.convert(
         str(merged),
         str(OUT_DIR),
-        # Priorizar fidelidad visual; usar atlas para entidades por rendimiento
-        atlas=True,
+        # Fidelidad/depuración por defecto: sin atlas (texturas individuales por entidad)
+        atlas=False,
         placeholders=False,
         thin=True,
         prune_bones=True,

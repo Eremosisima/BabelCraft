@@ -58,6 +58,25 @@ python -m babelcraft convert MiMod.jar -o salida
 babelcraft convert <fuente> -o <carpeta> [opciones]
 ```
 
+### Exportación para Blender / Godot
+
+BabelCraft puede exportar geometrías Bedrock (`.geo.json`) a formatos compatibles con **Blender** y **Godot** para inspección, edición o previsualización:
+
+```bash
+# Exportar una geometría a glTF (recomendado para Blender/Godot)
+babelcraft export ruta/al/modelo.geo.json -o salida --format glb
+
+# Exportar a OBJ (+ .mtl)
+babelcraft export ruta/al/modelo.geo.json -o salida --format obj
+
+# Exportar todas las geometrías de una carpeta (p.ej. RP generado)
+babelcraft export out/mi_addon/RP_mimod/models/entity -o out/export_glb --format glb
+```
+
+- `--format glb|gltf|obj`: formato de salida (por defecto `glb`).
+- `--texture URI`: referencia opcional de textura para el material (útil para previsualización).
+- **Limitaciones**: exportación **estática** (mallas/cubos, UVs y jerarquía básica). No exporta animaciones Bedrock/Molang ni skinning avanzado.
+
 | Opción | Qué hace |
 |---|---|
 | `-o, --out` | Carpeta de salida (por defecto `babelcraft_out`). |

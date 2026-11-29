@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "minecraft-bedrock": {
+      "command": "node",
+      "args": ["mcp-servers/minecraft-bedrock/index.js"],
+      "cwd": "C:\\Users\\PC\\Documents\\Proyecto predeterminado\\BabelCraft",
+      "env": {
+        "APPDATA": "C:\\Users\\PC\\AppData\\Roaming",
+        "BEDROCK_DEBUG_PORT": "19145"
+      },
+      "description": "MCP Server para content logs y chequeo de puerto de script debugger de Minecraft Bedrock"
+    },
+    "minecraft-iterative-debug": {
+      "command": "node",
+      "args": ["mcp-servers/minecraft-iterative-debug/index.js"],
+      "cwd": "C:\\Users\\PC\\Documents\\Proyecto predeterminado\\BabelCraft",
+      "env": {
+        "APPDATA": "C:\\Users\\PC\\AppData\\Roaming"
+      },
+      "description": "MCP Server para debugging iterativo en tiempo real - análisis de logs y verificación de errores"
+    }
+  }
+}

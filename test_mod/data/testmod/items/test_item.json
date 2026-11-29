@@ -1,0 +1,6 @@
+{
+  "id": "testmod:test_item",
+  "components": {
+    "minecraft:icon": "testmod:item/test_item"
+  }
+}

@@ -94,7 +94,8 @@ def convert(ctx) -> None:
 
     for name in sorted(candidates):
         info = candidates[name]
-        ident = f"{ns}:{name}"
+        safe_name = slug(name)
+        ident = f"{ns}:{safe_name}"
         src = info.get("src") or info.get("model_path") or f"lang:item.{ns}.{name}"
         e = result.entry(src, Kind.ITEM)
         ctx.item_ids.add(ident)
@@ -116,9 +117,9 @@ def convert(ctx) -> None:
                 from ..pngcodec import Png, encode_png
 
                 png = _placeholder_png(name)
-                rpath = f"textures/{ns}/item/{name}"
+                rpath = f"textures/{ns}/item/{safe_name}"
                 writer.rp_blob(rpath + ".png", encode_png(png.width, png.height, png.pixels))
-                shortname = shortname_for(f"{ns}:item/{name}")
+                shortname = shortname_for(f"{ns}:item/{safe_name}")
                 writer.add_item_texture(shortname, rpath)
                 e.note("sin arte: icono placeholder generado (--placeholders)")
             else:
@@ -143,9 +144,9 @@ def convert(ctx) -> None:
         # Mejoras específicas (Cobblemon): clasificación y componentes aproximados
         # para ítems/poké balls, manteniendo overrides del usuario como prioridad.
         if _is_cobblemon_context(mod):
-            classification = _classify_cobblemon_item(name)
+            classification = _classify_cobblemon_item(safe_name)
             components["minecraft:icon"] = {"textures": {"default": shortname}}
-            components["minecraft:display_name"] = {"value": f"item.{ns}.{name}.name"}
+            components["minecraft:display_name"] = {"value": f"item.{ns}.{safe_name}.name"}
             components["minecraft:max_stack_size"] = classification.get("max_stack_size", 64)
             if classification.get("hand_equipped") or held:
                 components["minecraft:hand_equipped"] = True
@@ -178,7 +179,7 @@ def convert(ctx) -> None:
             components["minecraft:icon"] = shortname
 
         # Overrides del usuario (valores sacados del código fuente del mod).
-        ov = ctx.overrides.item(ident)
+        ov = ctx.overrides.item(ident) or ctx.overrides.item(f"{ns}:{name}")
         for key, value in ov.items():
             if key == "max_stack_size":
                 components["minecraft:max_stack_size"] = value
@@ -187,14 +188,14 @@ def convert(ctx) -> None:
             elif key.startswith("minecraft:"):
                 components[key] = value
 
-        display = ctx.name_for("item", ident) or ctx.name_for("item", f"{ns}:{name}")
+        display = ctx.name_for("item", ident) or ctx.name_for("item", f"{ns}:{name}") or ctx.name_for("item", f"{ns}:{safe_name}")
         if display:
-            components["minecraft:display_name"] = {"value": f"item.{ns}:{name}"}
-            writer.add_lang(ctx.opts.lang_out, f"item.{ns}:{name}", display)
+            components["minecraft:display_name"] = {"value": f"item.{ns}.{safe_name}.name"}
+            writer.add_lang(ctx.opts.lang_out, f"item.{ns}.{safe_name}.name", display)
         elif _is_cobblemon_context(mod):
-            writer.add_lang(ctx.opts.lang_out, f"item.{ns}.{name}.name", name.replace("_", " ").strip().title())
+            writer.add_lang(ctx.opts.lang_out, f"item.{ns}.{safe_name}.name", safe_name.replace("_", " ").strip().title())
 
-        menu = ctx.overrides.menu.get(ident, ("equipment" if _is_cobblemon_context(mod) and _classify_cobblemon_item(name).get("kind") in {"pokeball","medicine","utility"} else "items"))
+        menu = ctx.overrides.menu.get(ident, ctx.overrides.menu.get(f"{ns}:{name}", ("equipment" if _is_cobblemon_context(mod) and _classify_cobblemon_item(safe_name).get("kind") in {"pokeball","medicine","utility"} else "items")))
         doc = {
             "format_version": "1.20.50" if _is_cobblemon_context(mod) else (versions.ITEM_HELD if held else versions.ITEM),
             "minecraft:item": {
@@ -205,7 +206,7 @@ def convert(ctx) -> None:
                 "components": components,
             },
         }
-        writer.bp_json(f"items/{ns}_{slug(name)}.json", doc)
+        writer.bp_json(f"items/{ns}_{safe_name}.json", doc)
         e.status = Status.CONVERTED if not e.notes else Status.ADAPTED
 
 

@@ -70,7 +70,7 @@ _CTRL_DIRS = (
 # Layout de Cobblemon: bedrock/<categoria>/models|animations/<dir>/<name>.<tipo>.json
 _COBBLEMON_LAYOUT = "assets/{}/bedrock"
 
-DEFAULT_MATERIAL = "entity_alphatest"
+DEFAULT_MATERIAL = "entity"
 _ATLAS_TEXTURE = "textures/entity/atlas"
 
 
@@ -298,7 +298,29 @@ def _load_animation_data(
     funciona con `gob.animation.json`, con `animations/entity/gob...` y
     con un `common.animation.json` lleno de animaciones de varios mobs.
     """
-    names = {name, identifier_short}
+    def _name_variants(n: str) -> set[str]:
+        out = {n}
+        cur = n
+        for suf in ("_male", "_female"):
+            if cur.endswith(suf):
+                out.add(cur[: -len(suf)])
+                cur = cur[: -len(suf)]
+        parts = n.split("_")
+        if parts:
+            out.add(parts[0])
+            if len(parts) >= 2:
+                out.add("_".join(parts[:2]))
+        # strip numeric/form suffix segments progressively
+        cur = n
+        while "_" in cur:
+            cur = cur.rsplit("_", 1)[0]
+            out.add(cur)
+        return {x for x in out if x}
+
+    names = set()
+    for n in (name, identifier_short):
+        if n:
+            names.update(_name_variants(str(n)))
     raw_anims, anim_paths = _collect_docs(
         ctx, _ANIM_DIRS, names, "animations", notes=anim_notes
     )
@@ -889,7 +911,7 @@ def _build_atlas(ctx, records: list[dict]) -> None:
             f"variable.scale_y = {h} / {atlas_size};",
         ]
         # Usar materiales vanilla directamente (sin materiales custom)
-        material = "entity_alphablend" if rec["stats"]["semi"] else "entity_alphatest"
+        material = "entity" if not rec["stats"]["semi"] else "entity_alphablend"
         rec["client"]["materials"] = {"default": material}
         rec["client"]["textures"] = {"default": _ATLAS_TEXTURE}
         rec["client"]["render_controllers"] = [f"controller.render.{ns}.atlas"]

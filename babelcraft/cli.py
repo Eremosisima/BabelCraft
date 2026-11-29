@@ -85,12 +85,37 @@ def build_parser() -> argparse.ArgumentParser:
         "--report", metavar="RUTA",
         help="ruta del informe Markdown (por defecto <salida>/REPORT.md)",
     )
+
+    e = sub.add_parser("export", help="exportar geometrías Bedrock a formatos para Blender/Godot (glTF/OBJ)")
+    e.add_argument("source", help="archivo .geo.json o carpeta con geometrías Bedrock")
+    e.add_argument("-o", "--out", default="babelcraft_export", help="archivo o carpeta de salida")
+    e.add_argument("--format", choices=("glb", "gltf", "obj"), default="glb", help="formato de salida (glb/gltf/obj)")
+    e.add_argument("--texture", metavar="URI", help="URI/ruta de textura a referenciar en el material (opcional)")
     return parser
+
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+
+    if args.command == "export":
+        try:
+            written = _run_export(args)
+        except Exception as exc:  # noqa: BLE001
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print("")
+        print(f"BabelCraft {__version__} export")
+        print(f"  Formato:  {args.format}")
+        print(f"  Archivos: {len(written)}")
+        for w in written[:20]:
+            print(f"  - {w}")
+        if len(written) > 20:
+            print(f"  ... y {len(written) - 20} más")
+        print("")
+        return 0
+
     if args.command != "convert":
         parser.print_help()
         return 2
@@ -120,6 +145,59 @@ def main(argv: list[str] | None = None) -> int:
 
     _print_summary(conv)
     return 1 if conv.errors else 0
+
+
+def _run_export(args) -> list[str]:
+    from pathlib import Path
+    from .exporters import load_geo_file, export_geo_to_gltf, export_geo_to_obj
+
+    src = Path(args.source)
+    out = Path(args.out)
+    fmt = args.format.lower()
+
+    def export_one(geo_path: Path, target: Path) -> list[str]:
+        doc = load_geo_file(geo_path)
+        if fmt == "obj":
+            return export_geo_to_obj(doc, target, texture_name=args.texture)
+        return export_geo_to_gltf(doc, target, fmt=fmt, image_uri=args.texture)
+
+    written: list[str] = []
+    if src.is_file():
+        # If output looks like directory, place inside with same stem
+        if out.exists() and out.is_dir():
+            target = out / f"{src.stem}.{fmt}"
+        elif out.suffix.lower() in (".glb", ".gltf", ".obj"):
+            target = out
+        else:
+            out.mkdir(parents=True, exist_ok=True)
+            target = out / f"{src.stem}.{fmt}"
+        written.extend(export_one(src, target))
+        return written
+
+    if not src.is_dir():
+        raise ValueError(f"fuente no encontrada: {src}")
+
+    out.mkdir(parents=True, exist_ok=True)
+    geo_files = sorted(list(src.rglob("*.geo.json")) + list(src.glob("*.json")))
+    seen = set()
+    for gp in geo_files:
+        if gp in seen:
+            continue
+        seen.add(gp)
+        try:
+            doc = load_geo_file(gp)
+            geos = doc.get("minecraft:geometry") or {}
+            # heuristic: only export files that look like geo
+            if not geos and not any(k.startswith("geometry.") for k in doc.keys()):
+                continue
+        except Exception:
+            continue
+        target = out / f"{gp.stem.replace('.geo','')}.{fmt}"
+        written.extend(export_one(gp, target))
+    if not written:
+        raise ValueError("no se encontraron geometrías Bedrock (.geo.json) en la fuente")
+    return written
+
 
 
 def _print_summary(conv) -> None:

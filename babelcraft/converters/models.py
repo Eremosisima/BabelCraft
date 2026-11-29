@@ -199,7 +199,8 @@ def texture_size_of(ctx, tex_id: str | None) -> tuple[int, int]:
 def material_name(tex_id: str) -> str:
     """Nombre de instancia de material para una textura."""
     ref = tex_id.split(":", 1)[1] if ":" in tex_id else tex_id
-    return slug(ref.replace("/", "_"))
+    ns = tex_id.split(":", 1)[0] if ":" in tex_id else "babelcraft"
+    return f"{ns}_{slug(ref.replace('/', '_'))}"
 
 
 def geometry_from_model(
@@ -576,8 +577,9 @@ def convert(ctx) -> None:
         if not resolved or resolved.get("flat"):
             continue  # plano: la fase items lo trata como icono
 
-        ident = f"{ns}:{name}"
-        geometry_id = f"geometry.{ns}_{name}"
+        safe_name = slug(name)
+        ident = f"{ns}:{safe_name}"
+        geometry_id = f"geometry.{ns}_{safe_name}"
         geo, notes, texrefs = geometry_from_model(ctx, resolved, geometry_id, attachable=True)
         if geo is None:
             e = result.residue(path, Kind.MODEL, "; ".join(notes) or "modelo sin geometría convertible")

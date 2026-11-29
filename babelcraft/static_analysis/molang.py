@@ -141,7 +141,8 @@ def _cleanup_expression(expr: str) -> str:
         s = re.sub(r"([^+\-]+)\s*\*\s*0\b", "0", s)
         s = re.sub(r"\b0\s*\+\s*", "", s)
         s = re.sub(r"\s*\+\s*0\b", "", s)
-        s = re.sub(r"\(\s*0\s*\)", "0", s)
+        # No colapsar (0) cuando es argumento de función: math.abs(0) != math.abs0
+        s = re.sub(r"(?<![A-Za-z0-9_.])\(\s*0\s*\)", "0", s)
         s = re.sub(r"\s+", " ", s).strip()
         if s == prev:
             break

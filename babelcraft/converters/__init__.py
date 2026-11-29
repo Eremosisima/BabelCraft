@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from ..model import ConversionResult, Kind, Overrides, SourceMod
 from ..pack import AddonWriter
 from ..pngcodec import decode_png, texture_stats
-from . import blocks, entities, items, lang, loot, models, recipes, sounds, textures
+from . import blocks, entities, items, lang, loot, models, recipes, sounds, spawn, structures, textures
 
 # Prefijos del jar que son "meta" del mod (licencia, manifest, bytecode
 # de implementación) y no contenido convertible. No se cuentan como residuo.
@@ -68,6 +68,8 @@ def _kind_for_path(path: str) -> Kind:
     if low.startswith("data/") and "/advancement/" in low:
         return Kind.ADVANCEMENT
     if low.startswith("data/") and "/worldgen/" in low:
+        return Kind.WORLDGEN
+    if low.startswith("data/") and "/spawn_pool_world/" in low:
         return Kind.WORLDGEN
     if low.startswith("data/") and "/function/" in low:
         return Kind.FUNCTION
@@ -230,7 +232,9 @@ PHASES = [
     ("blocks", blocks.convert),
     ("recipes", recipes.convert),
     ("entities", entities.convert),
+    ("spawn", spawn.convert),
     ("sounds", sounds.convert),
+    ("structures", structures.convert),
 ]
 
 

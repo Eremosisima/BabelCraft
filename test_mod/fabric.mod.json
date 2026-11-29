@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "testmod",
+  "version": "1.0.0",
+  "name": "Test Mod",
+  "description": "Mod de prueba",
+  "authors": [
+    "Test"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*"
+}
