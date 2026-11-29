@@ -31,16 +31,16 @@ def create_mcaddon():
                 zipf.write(file_path, arcname)
     
     size_mb = output_file.stat().st_size / (1024 * 1024)
-    print(f"✓ mcaddon creado: {output_file}")
-    print(f"  Tamaño: {size_mb:.2f} MB")
+    print(f"[OK] mcaddon creado: {output_file}")
+    print(f"  Tamano: {size_mb:.2f} MB")
     
     # Verificar integridad
     with zipfile.ZipFile(output_file, 'r') as zipf:
         bad_file = zipf.testzip()
         if bad_file:
-            print(f"✗ Error: archivo corrupto en {bad_file}")
+            print(f"[ERROR] archivo corrupto en {bad_file}")
         else:
-            print(f"✓ Integridad verificada: {len(zipf.namelist())} archivos")
+            print(f"[OK] Integridad verificada: {len(zipf.namelist())} archivos")
 
 if __name__ == "__main__":
     create_mcaddon()
