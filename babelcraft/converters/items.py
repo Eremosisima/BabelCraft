@@ -290,7 +290,7 @@ def _classify_cobblemon_item(item_name: str) -> dict:
     if "berry" in n or n in {"leftovers", "lava_cookie", "old_gateau", "casteliacone", "big_malasada", "lumiose_galette", "rage_candy_bar"}:
         info.update({
             "kind": "food",
-            "food": {"nutrition": 2, "saturation_modifier": "low", "can_always_eat": True},
+            "food": {"nutrition": 2, "saturation_modifier": 0.1, "can_always_eat": True},
             "use_animation": "eat",
             "use_duration": 1.6,
         })

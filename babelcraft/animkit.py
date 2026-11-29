@@ -299,9 +299,12 @@ _INVALID_MOLANG_PATTERNS = [
 
 
 def _has_invalid_molang(s: str) -> bool:
-    """Detecta si un string contiene queries de Molang no soportados en Bedrock."""
+    """Detecta si un string contiene queries de Molang no soportados en Bedrock o valores NaN."""
     if not s:
         return False
+    # Detectar NaN (Not a Number)
+    if 'NaN' in s or 'nan' in s.lower():
+        return True
     for pattern in _INVALID_MOLANG_PATTERNS:
         if re.search(pattern, s, re.IGNORECASE):
             return True
@@ -344,7 +347,7 @@ def _sanitize_particle_effects(data, note) -> dict | None:
 
 
 def _replace_invalid_molang(s: str) -> str:
-    """Reemplaza queries de Molang no soportados y normaliza la expresión.
+    """Reemplaza queries de Molang no soportados, valores NaN y normaliza la expresión.
 
     Usa analizador estático (sintaxis/tokens) cuando es posible para
     evitar expresiones truncadas o inválidas tras el reemplazo.
@@ -352,19 +355,28 @@ def _replace_invalid_molang(s: str) -> str:
     if not s:
         return s
 
+    # Reemplazar NaN con 0 primero
+    result = re.sub(r'\bNaN\b', '0', s, flags=re.IGNORECASE)
+    
+    # Limpiar expresiones que quedaron malformadas después de reemplazar NaN
+    # Ejemplo: "NaN-math.sin(...)" -> "0-math.sin(...)" -> "math.sin(...)"
+    result = re.sub(r'\b0-', '', result)
+    result = re.sub(r'\b0\+', '', result)
+    result = re.sub(r'\b0\*', '0', result)
+    result = re.sub(r'\b0/', '0', result)
+
     try:
         from .static_analysis.molang import analyze_molang
 
-        analysis = analyze_molang(s)
-        if analysis.unsupported_queries or analysis.sanitized != s:
+        analysis = analyze_molang(result)
+        if analysis.unsupported_queries or analysis.sanitized != result:
             # Si detectó queries no portables o hizo correcciones, usar resultado sanitizado.
-            if analysis.unsupported_queries or not _legacy_is_valid_molang(_clean_molang_expression(s)):
+            if analysis.unsupported_queries or not _legacy_is_valid_molang(_clean_molang_expression(result)):
                 return analysis.sanitized
     except Exception:
         pass
 
     # Fallback legacy
-    result = s
     for pattern in _INVALID_MOLANG_PATTERNS:
         result = re.sub(pattern, "0", result, flags=re.IGNORECASE)
     result = _clean_molang_expression(result)
@@ -421,7 +433,7 @@ def _is_valid_molang(s: str) -> bool:
 
 
 def _clean_molang_expression(expr: str) -> str:
-    """Limpia una expresión Molang después de reemplazar queries inválidos.
+    """Limpia una expresión Molang después de reemplazar queries inválidos o NaN.
     
     Maneja casos como:
     - "+algo" -> "algo"
@@ -429,6 +441,8 @@ def _clean_molang_expression(expr: str) -> str:
     - "0 + algo" -> "algo"
     - "algo + 0" -> "algo"
     - "0 - algo" -> "-algo"
+    - "-(0-algo)" -> "algo"
+    - "NaN-algo" -> "algo"
     - Expresiones malformadas -> "0"
     """
     if not expr:
@@ -481,6 +495,14 @@ def _clean_molang_expression(expr: str) -> str:
     
     # "0 - algo" -> "-(algo)"
     expr = re.sub(r'\b0\s*\-\s*(\w)', r'-\1', expr)
+    
+    # Limpiar paréntesis vacíos o con solo "0-" dentro
+    # "-(0-algo)" -> "algo"
+    expr = re.sub(r'-\(0-([^)]+)\)', r'\1', expr)
+    # "(0-algo)" -> "-algo"
+    expr = re.sub(r'\(0-([^)]+)\)', r'-\1', expr)
+    # "-(algo-0)" -> "-algo"
+    expr = re.sub(r'-\(([^)]+)-0\)', r'-\1', expr)
     
     # Limpiar espacios extra
     expr = re.sub(r'\s+', ' ', expr).strip()

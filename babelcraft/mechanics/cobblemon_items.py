@@ -120,7 +120,7 @@ def _classify_item(item_name: str) -> dict[str, Any]:
         info["kind"] = "food"
         info["category"] = "nature" if "berry" in n else "equipment"
         info["consumable"] = True
-        info["food"] = {"nutrition": 2, "saturation_modifier": "low", "can_always_eat": True}
+        info["food"] = {"nutrition": 2, "saturation_modifier": 0.1, "can_always_eat": True}
         info["use_animation"] = "eat"
         info["use_duration"] = 1.6
         return info
