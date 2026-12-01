@@ -145,7 +145,7 @@ def convert(ctx) -> None:
         # para ítems/poké balls, manteniendo overrides del usuario como prioridad.
         if _is_cobblemon_context(mod):
             classification = _classify_cobblemon_item(safe_name)
-            components["minecraft:icon"] = {"textures": {"default": shortname}}
+            components["minecraft:icon"] = shortname
             components["minecraft:display_name"] = {"value": f"item.{ns}.{safe_name}.name"}
             components["minecraft:max_stack_size"] = classification.get("max_stack_size", 64)
             if classification.get("hand_equipped") or held:
