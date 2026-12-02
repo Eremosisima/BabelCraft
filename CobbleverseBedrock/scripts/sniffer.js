@@ -43,6 +43,8 @@ const SNIFFER_ROOTS = [
   "minecraft:redstone",
 ];
 
+const SNIFFER_LOOT = SNIFFER_BERRIES.concat(SNIFFER_ROOTS);
+
 // Biome -> preferred berries/roots (adapted; Cobblemon/Pokéverse + vanilla + Bedrock IDs)
 const SNIFFER_BIOME_MAP = [
   { keys:["minecraft:plains","minecraft:sunflower_plains","minecraft:meadow","minecraft:cherry_grove"], berries:["cobblemon:oran_berry","cobblemon:sitrus_berry","cobblemon:leppa_berry","cobblemon:cheri_berry"], roots:["cobblemon:medicinal_leek","minecraft:carrot"] },
@@ -131,7 +133,7 @@ function replaceSnifferDrop(itemEntity) {
     if (!isNearSniffer(dim, loc)) return;
     const stack = itemEntity.itemStack || itemEntity.getComponent("minecraft:item")?.itemStack;
     const current = stack?.typeId || "";
-    if (SNIFFER_BERRIES.includes(current) || SNIFFER_ROOTS.includes(current)) return;
+    if (SNIFFER_LOOT.includes(current)) return;
     const drop = pickSnifferDrop(dim, loc);
     itemEntity.remove();
     dim.spawnItem(new ItemStack(drop, 1), loc);
