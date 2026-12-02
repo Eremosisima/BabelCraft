@@ -153,6 +153,12 @@ function chooseStarter(player, entityId) {{
     try {{ player.runCommand("summon " + entityId + " ~ ~ ~"); }} catch (e2) {{}}
   }}
   try {{ player.setDynamicProperty(STARTER_PROP, entityId); }} catch (e) {{}}
+  try {{
+    const raw = player.getDynamicProperty("cobbleverse:party");
+    const party = raw ? JSON.parse(raw) : [];
+    party.push({{ id: entityId, name: entityId.split(":").pop(), level: 5 }});
+    player.setDynamicProperty("cobbleverse:party", JSON.stringify(party.slice(0, 6)));
+  }} catch (e) {{}}
   sendMessage(player, "[Cobbleverse] Inicial seleccionado: " + entityId);
   showTutorial(player);
 }}
@@ -269,6 +275,8 @@ class CobblemonMechanicsConverter:
         prompt_once = starters_data.get("promptStarterOnceOnly", True)
 
         script = _starter_script(starters, entity_namespace)
+        # Cargar motor de batalla adaptado (Cobblemon + Showdown + PokéRogue + PRET + pkmn/engine + REA)
+        script = script + "\n\n// BabelCraft battle mechanics\nimport \"./battle.js\";\n"
         ctx.writer.bp_blob("scripts/main.js", script.encode("utf-8"))
 
         # Guardar datos normalizados para inspección/provenance.
