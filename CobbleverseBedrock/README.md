@@ -18,6 +18,9 @@ Adapted, not 1:1:
   - ingredients check/consume + result give
   - `cobblemon:cooking_pot_shapeless`, `seasoningTag`, `seasoningProcessors`
   - Note: `cobblemon:cojin` not present in base Cobblemon 1.7.3; fallback used; seasoning effects not full.
+- **Custom campfire recipes**: `custom_recipes/campfire_pot.json` merged by `build_campfire_recipes.py`.
+- **Sniffer**: `scripts/sniffer.js`, `minecraft:sniffer` drops -> `cobblemon:*_berry` Pokéverse berries.
+- **Berry planting/growth**: `scripts/berry.js`, `age 0..5`, `rooted`, `mulch`, adapted `block.setPermutation.withState`. `!growberry`, `!growberries`, `!berryreview`.
 
 ## Build
 
@@ -52,8 +55,11 @@ Output: `CobbleverseBedrock/build/cobbleverse_bedrock.mcaddon`.
 !tera
 !campfire
 !campfirepot
+!growberry
+!growberries
+!berryreview
 ```
 
 Click campfire pot to open form. Requires nearby heat source.
 
-See `docs/battle_sources.md`, `docs/campfire_pot.md`.
+See `docs/battle_sources.md`, `docs/campfire_pot.md`, `docs/berry_farming.md`.

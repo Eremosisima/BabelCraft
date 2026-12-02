@@ -141,3 +141,9 @@ import "./battle.js";
 
 // CobbleverseBedrock campfire pot
 import "./campfire_pot.js";
+
+// Sniffer -> Pokéverse berries
+import "./sniffer.js";
+
+// Berry planting + growth review
+import "./berry.js";

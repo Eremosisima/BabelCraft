@@ -1,4 +1,4 @@
-// Generated from Cobblemon data/cobblemon/recipe/campfire_pot. Adapted for Bedrock.
+// Generated from Cobblemon data/cobblemon/recipe/campfire_pot + CobbleverseBedrock custom_recipes. Adapted for Bedrock.
 export const CAMPFIRE_RECIPES = [
   {
     "id": "antidote_in_campfire_pot",
@@ -2877,5 +2877,145 @@ export const CAMPFIRE_RECIPES = [
     ],
     "heatRequired": true,
     "source": "data/cobblemon/recipe/campfire_pot/yellow_aprijuice.json"
+  },
+  {
+    "id": "custom_berry_juice",
+    "name": "Custom Berry Juice",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:oran_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:pecha_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:chesto_berry",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "cobblemon:berry_juice",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:empty",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
+    "id": "custom_berry_sweet",
+    "name": "Custom Berry Sweet",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "cobblemon:oran_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:pecha_berry",
+        "count": 1
+      },
+      {
+        "item": "minecraft:sugar",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "cobblemon:berry_sweet",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:empty",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
+    "id": "custom_candied_berry",
+    "name": "Custom Candied Berry",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "minecraft:sugar",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:aspear_berry",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "cobblemon:candied_berry",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:empty",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
+    "id": "custom_cheri_berry_fire_ember",
+    "name": "Custom Cheri Berry Ember",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "cobblemon:cheri_berry",
+        "count": 2
+      },
+      {
+        "item": "minecraft:gunpowder",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "minecraft:blaze_powder",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:empty",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
+    "id": "custom_sniffer_berry_pack",
+    "name": "Custom Sniffer Berry Pack",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "cobblemon:cheri_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:chesto_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:pecha_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:oran_berry",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "minecraft:emerald",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:empty",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "source": "CobbleverseBedrock custom recipe"
   }
 ];

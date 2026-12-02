@@ -37,9 +37,23 @@ def main() -> None:
             })
         break
     recipes.sort(key=lambda r: r["id"])
+    custom = repo / "custom_recipes" / "campfire_pot.json"
+    custom_recipes = []
+    if custom.exists():
+        try:
+            custom_recipes = json.loads(custom.read_text(encoding="utf-8"))
+        except Exception:
+            custom_recipes = []
+    if isinstance(custom_recipes, list):
+        for r in custom_recipes:
+            if isinstance(r, dict):
+                r.setdefault("heatRequired", True)
+                r.setdefault("source", "CobbleverseBedrock custom recipe")
+                recipes.append(r)
+    recipes.sort(key=lambda r: (r.get("source","").startswith("CobbleverseBedrock custom"), r["id"]))
     out = repo / "scripts" / "campfire_recipes.js"
     out.write_text(
-        "// Generated from Cobblemon data/cobblemon/recipe/campfire_pot. Adapted for Bedrock.\n"
+        "// Generated from Cobblemon data/cobblemon/recipe/campfire_pot + CobbleverseBedrock custom_recipes. Adapted for Bedrock.\n"
         "export const CAMPFIRE_RECIPES = " + json.dumps(recipes, ensure_ascii=False, indent=2) + ";\n",
         encoding="utf-8",
     )
