@@ -19,7 +19,7 @@ Adapted, not 1:1:
   - `cobblemon:cooking_pot_shapeless`, `seasoningTag`, `seasoningProcessors`
   - Note: `cobblemon:cojin` not present in base Cobblemon 1.7.3; fallback used; seasoning effects not full.
 - **Custom campfire recipes**: `custom_recipes/campfire_pot.json` merged by `build_campfire_recipes.py`. **127 total** + **`applyRecipeEffects`**. See `docs/cooking_recipes.md`.
-- **Sniffer**: `scripts/sniffer.js`, `minecraft:sniffer` drops -> `cobblemon:*_berry` Pokéverse berries + `SNIFFER_ROOTS` (`cobblemon:revival_herb`, `energy_root`, `big_root`, `medicinal_leek`, `hearty_grains`, roots) + `SNIFFER_BIOME_MAP` + `SNIFFER_BLOCK_MAP`.
+- **Sniffer**: `scripts/sniffer.js`, `minecraft:sniffer` drops -> `cobblemon:*_berry` Pokéverse berries + `SNIFFER_ROOTS` + `SNIFFER_BLOCK_MAP` **only block underneath; no biome**.
 - **Berry planting/growth**: `scripts/berry.js`, `age 0..5`, `rooted`, `mulch`, adapted `block.setPermutation.withState`. `!growberry`, `!growberries`, `!berryreview`.
 
 ## Build
