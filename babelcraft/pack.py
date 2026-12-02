@@ -170,6 +170,20 @@ class AddonWriter:
         rp_manifest = self._manifest("RP", self.rp_uuid, "resources")
         # Dependencia mutua BP -> RP: al instalar el .mcaddon se activan juntos.
         bp_manifest["dependencies"] = [{"uuid": self.rp_uuid, "version": [1, 0, 0]}]
+
+        # Script API: si hay scripts/ en el BP, añadir módulo script + deps nativas.
+        has_scripts = any(k.replace("\\", "/").startswith("scripts/") for k in self.bp.keys())
+        if has_scripts:
+            bp_manifest["modules"].append({
+                "type": "script",
+                "language": "javascript",
+                "uuid": new_uuid(),
+                "version": [1, 0, 0],
+                "entry": "scripts/main.js",
+            })
+            bp_manifest["dependencies"].append({"module_name": "@minecraft/server", "version": "1.17.0"})
+            bp_manifest["dependencies"].append({"module_name": "@minecraft/server-ui", "version": "1.0.0"})
+
         self.bp_json("manifest.json", bp_manifest)
         self.rp_json("manifest.json", rp_manifest)
 

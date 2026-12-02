@@ -202,6 +202,15 @@ def build_merged_source() -> Path:
 
     # Metadatos explícitos para que BabelCraft detecte la identidad correcta
     # (el merge incluye datapacks de otros namespaces que pueden confundir la detección).
+    # Incluir config/cobblemon/starters.json si existe en overrides (Cobblemon/Cobbleverse).
+    try:
+        merged_cfg = temp_merged / "config" / "cobblemon"
+        merged_cfg.mkdir(parents=True, exist_ok=True)
+        src_starters = PACK_DIR / "overrides" / "config" / "cobblemon" / "starters.json"
+        if src_starters.exists():
+            shutil.copy2(src_starters, merged_cfg / "starters.json")
+    except Exception:
+        pass
     try:
         idx = json.loads((PACK_DIR / "modrinth.index.json").read_text(encoding="utf-8"))
         version = idx.get("versionId") or "1.0.0"

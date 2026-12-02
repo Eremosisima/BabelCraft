@@ -170,7 +170,7 @@ def _classify_item(item_name: str) -> dict[str, Any]:
 
 def _build_item_components(item_name: str, icon_shortname: str, classification: dict[str, Any]) -> dict[str, Any]:
     components: dict[str, Any] = {
-        "minecraft:icon": {"textures": {"default": icon_shortname}},
+        "minecraft:icon": icon_shortname,
         "minecraft:display_name": {"value": f"item.cobblemon.{item_name}.name"},
         "minecraft:max_stack_size": classification["max_stack_size"],
     }

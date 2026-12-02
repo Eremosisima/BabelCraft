@@ -911,7 +911,7 @@ def _build_atlas(ctx, records: list[dict]) -> None:
             f"variable.scale_y = {h} / {atlas_size};",
         ]
         # Usar materiales vanilla directamente (sin materiales custom)
-        material = "entity" if not rec["stats"]["semi"] else "entity_alphablend"
+        material = "entity_alphablend" if rec["stats"]["semi"] else "entity_alphatest"
         rec["client"]["materials"] = {"default": material}
         rec["client"]["textures"] = {"default": _ATLAS_TEXTURE}
         rec["client"]["render_controllers"] = [f"controller.render.{ns}.atlas"]

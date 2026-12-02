@@ -9,6 +9,7 @@ El addon `cobbleverse.mcaddon` (109.36 MB, 13,683 archivos) está listo con fixe
 3. **Render controller** formato array correcto
 4. **MaterialInstances** render_methods unificados
 5. **Molang NaN** reemplazado
+6. **Script API starter selection + tutorial básico** (`scripts/main.js`, `scripts/starters.json`, `@minecraft/server`, `@minecraft/server-ui`)
 
 **⚠️ NECESITAS REINSTALAR EL ADDON** en Minecraft Bedrock para que los fixes tengan efecto. El log que estás analizando es del addon anterior.
 
