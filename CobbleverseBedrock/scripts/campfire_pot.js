@@ -102,8 +102,37 @@ function giveResult(player, result) {
   const id = result?.id || result?.item || result?.typeId; const count = result?.count ?? result?.amount ?? 1;
   if (!id) return false;
   try { player.runCommand(`give @s ${id} ${count}`); return true; } catch (e) {
-    try { player.dimension.spawnItem; return false; } catch (e2) { return false; }
+    try { return false; } catch (e2) { return false; }
   }
+}
+
+function applyRecipeEffects(player, recipe) {
+  // Cobblemon seasoningProcessors + adapted `effects`/`mob_effects`.
+  const lists = []
+    .concat(recipe.effects || [])
+    .concat(recipe.mob_effects || [])
+    .concat(recipe.seasoningEffects || [])
+    .concat(recipe.result?.effects || [])
+    .concat(recipe.result?.minecraft_food?.effects || []);
+  for (const eff of lists) {
+    try {
+      if (Math.random() > (eff.chance ?? eff.probability ?? 1.0)) continue;
+      const id = eff.name || eff.id || eff.effect?.id || eff.effect || eff.type;
+      if (!id) continue;
+      const effectId = String(id).startsWith("minecraft:") ? String(id) : "minecraft:" + String(id).replace(/^minecraft:/, "");
+      const duration = eff.duration ?? eff.ticks ?? 200;
+      const amplifier = eff.amplifier ?? eff.level ?? 0;
+      const showParticles = eff.showParticles ?? eff.show_icon ?? true;
+      // Bedrock Script API + command fallback
+      if (typeof player.addEffect === "function") {
+        player.addEffect(effectId, duration, { amplifier, showParticles });
+      } else {
+        player.runCommand(`effect @s ${effectId} ${Math.floor(duration/20)} ${amplifier}`);
+      }
+    } catch (e) {}
+  }
+  // `minecraft:food` `using_converts_to` + suspicious stew scaffold
+  try { /* output item conversion remains vanilla/give based; not full inventory return */ } catch (e) {}
 }
 
 function consumeIngredients(player, recipe) {
@@ -138,6 +167,7 @@ async function openCampfireForm(player, block) {
   if (!hasIngredients(player, recipe)) { send(player, `[Cobbleverse] Faltan ingredientes para ${recipe.name}.`); return; }
   consumeIngredients(player, recipe);
   const ok = giveResult(player, recipe.result);
+  applyRecipeEffects(player, recipe);
   send(player, `[Cobbleverse] ${recipe.name}: ${ok ? "craft/cocinado" : "no se pudo entregar"}. Seasoning tag: ${recipe.seasoningTag || "cobblemon:empty"}`);
 }
 

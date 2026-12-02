@@ -2879,6 +2879,52 @@ export const CAMPFIRE_RECIPES = [
     "source": "data/cobblemon/recipe/campfire_pot/yellow_aprijuice.json"
   },
   {
+    "id": "custom_bedrock_berry_tonic",
+    "name": "Custom Bedrock Berry Tonic",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      },
+      {
+        "item": "minecraft:bedrock",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:micle_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:enigma_berry",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "minecraft:golden_apple",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:recipe_filters/effect_seasoning",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "effects": [
+      {
+        "name": "minecraft:absorption",
+        "chance": 1.0,
+        "duration": 240,
+        "amplifier": 1
+      },
+      {
+        "name": "minecraft:resistance",
+        "chance": 1.0,
+        "duration": 200,
+        "amplifier": 0
+      }
+    ],
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
     "id": "custom_berry_juice",
     "name": "Custom Berry Juice",
     "type": "cobblemon:cooking_pot_shapeless",
@@ -2987,6 +3033,184 @@ export const CAMPFIRE_RECIPES = [
     "source": "CobbleverseBedrock custom recipe"
   },
   {
+    "id": "custom_end_stone_berry_stew",
+    "name": "Custom End Stone Berry Stew",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "minecraft:bowl",
+        "count": 1
+      },
+      {
+        "item": "minecraft:end_stone",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:lum_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:starf_berry",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "minecraft:rabbit_stew",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:recipe_filters/flavour_seasoning",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "effects": [
+      {
+        "name": "minecraft:resistance",
+        "chance": 1.0,
+        "duration": 200,
+        "amplifier": 0
+      },
+      {
+        "name": "minecraft:saturation",
+        "chance": 1.0,
+        "duration": 200,
+        "amplifier": 0
+      }
+    ],
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
+    "id": "custom_nether_wart_broth",
+    "name": "Custom Nether Wart Broth",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "minecraft:bowl",
+        "count": 1
+      },
+      {
+        "item": "minecraft:nether_wart",
+        "count": 1
+      },
+      {
+        "item": "minecraft:nether_wart_block",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:haban_berry",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "minecraft:beetroot_soup",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:recipe_filters/nutrition_seasoning",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "effects": [
+      {
+        "name": "minecraft:fire_resistance",
+        "chance": 1.0,
+        "duration": 200,
+        "amplifier": 0
+      },
+      {
+        "name": "minecraft:saturation",
+        "chance": 1.0,
+        "duration": 200,
+        "amplifier": 0
+      }
+    ],
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
+    "id": "custom_revival_root_tea",
+    "name": "Custom Revival Root Tea",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:revival_herb",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:energy_root",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:oran_berry",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "minecraft:honey_bottle",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:recipe_filters/tea_seasoning",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "effects": [
+      {
+        "name": "minecraft:regeneration",
+        "chance": 1.0,
+        "duration": 120,
+        "amplifier": 1
+      },
+      {
+        "name": "minecraft:absorption",
+        "chance": 1.0,
+        "duration": 200,
+        "amplifier": 0
+      }
+    ],
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
+    "id": "custom_sculk_berry_cake",
+    "name": "Custom Sculk Berry Cake",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "minecraft:sculk",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:kasib_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:chilan_berry",
+        "count": 1
+      },
+      {
+        "item": "minecraft:milk_bucket",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "minecraft:cake",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:recipe_filters/flavour_seasoning",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "effects": [
+      {
+        "name": "minecraft:night_vision",
+        "chance": 1.0,
+        "duration": 200,
+        "amplifier": 0
+      }
+    ],
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
     "id": "custom_sniffer_berry_pack",
     "name": "Custom Sniffer Berry Pack",
     "type": "cobblemon:cooking_pot_shapeless",
@@ -3016,6 +3240,52 @@ export const CAMPFIRE_RECIPES = [
     "seasoningTag": "cobblemon:empty",
     "seasoningProcessors": [],
     "heatRequired": true,
+    "source": "CobbleverseBedrock custom recipe"
+  },
+  {
+    "id": "custom_warm_berry_soup",
+    "name": "Custom Warm Berry Soup",
+    "type": "cobblemon:cooking_pot_shapeless",
+    "category": "custom",
+    "ingredients": [
+      {
+        "item": "minecraft:bowl",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:oran_berry",
+        "count": 1
+      },
+      {
+        "item": "cobblemon:pecha_berry",
+        "count": 1
+      },
+      {
+        "item": "minecraft:mushroom",
+        "count": 1
+      }
+    ],
+    "result": {
+      "id": "minecraft:mushroom_stew",
+      "count": 1
+    },
+    "seasoningTag": "cobblemon:recipe_filters/nutrition_seasoning",
+    "seasoningProcessors": [],
+    "heatRequired": true,
+    "effects": [
+      {
+        "name": "minecraft:saturation",
+        "chance": 1.0,
+        "duration": 200,
+        "amplifier": 0
+      },
+      {
+        "name": "minecraft:regeneration",
+        "chance": 1.0,
+        "duration": 100,
+        "amplifier": 0
+      }
+    ],
     "source": "CobbleverseBedrock custom recipe"
   }
 ];

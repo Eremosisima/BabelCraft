@@ -1,6 +1,6 @@
-// Sniffer -> Cobbleverse / Pokéverse berries + roots + biome/block-aware picks
+// Sniffer -> Cobbleverse / Pokéverse berries + roots + block-under-aware picks
 // Bedrock `minecraft:sniffer`. Adapted runtime drop replacement.
-// NOT a full vanilla Sniffer behavior-pack override.
+// ONLY the block underneath the Sniffer matters. No biome. No vanilla behavior-pack override.
 import { world, system, ItemStack } from "@minecraft/server";
 
 const SNIFFER_TYPE = "minecraft:sniffer";
@@ -41,27 +41,12 @@ const SNIFFER_ROOTS = [
   "minecraft:beetroot",
   "minecraft:glowstone_dust",
   "minecraft:redstone",
+  "minecraft:nether_wart",
 ];
 
 const SNIFFER_LOOT = SNIFFER_BERRIES.concat(SNIFFER_ROOTS);
 
-// Biome -> preferred berries/roots (adapted; Cobblemon/Pokéverse + vanilla + Bedrock IDs)
-const SNIFFER_BIOME_MAP = [
-  { keys:["minecraft:plains","minecraft:sunflower_plains","minecraft:meadow","minecraft:cherry_grove"], berries:["cobblemon:oran_berry","cobblemon:sitrus_berry","cobblemon:leppa_berry","cobblemon:cheri_berry"], roots:["cobblemon:medicinal_leek","minecraft:carrot"] },
-  { keys:["minecraft:forest","minecraft:birch_forest","minecraft:dark_forest","minecraft:grove","minecraft:taiga","minecraft:snowy_taiga"], berries:["cobblemon:cheri_berry","cobblemon:pecha_berry","cobblemon:rawst_berry","cobblemon:persim_berry","cobblemon:oran_berry","cobblemon:aspear_berry","cobblemon:chople_berry"], roots:["cobblemon:revival_herb","cobblemon:energy_root"] },
-  { keys:["minecraft:jungle","minecraft:sparse_jungle","minecraft:bamboo_jungle","minecraft:mangrove_swamp"], berries:["cobblemon:wiki_berry","cobblemon:mago_berry","cobblemon:aguav_berry","cobblemon:iapapa_berry","cobblemon:bluk_berry","cobblemon:nanab_berry","cobblemon:wepear_berry","cobblemon:pinap_berry","cobblemon:razz_berry","cobblemon:chesto_berry"], roots:["cobblemon:big_root","cobblemon:medicinal_leek"] },
-  { keys:["minecraft:savanna","minecraft:savanna_plateau","minecraft:windswept_savanna"], berries:["cobblemon:figy_berry","cobblemon:tamato_berry","cobblemon:sitrus_berry","cobblemon:leppa_berry"], roots:["cobblemon:tamato_berry","minecraft:beetroot"] },
-  { keys:["minecraft:desert","minecraft:badlands","minecraft:wooded_badlands","minecraft:eroded_badlands","minecraft:sand"], berries:["cobblemon:leppa_berry","cobblemon:rawst_berry","cobblemon:tanga_berry","cobblemon:charti_berry","cobblemon:haban_berry"], roots:["minecraft:beetroot","cobblemon:energy_root"] },
-  { keys:["minecraft:snowy","minecraft:frozen","minecraft:ice","minecraft:snowy_plains","minecraft:snowy_slopes","minecraft:frozen_peaks"], berries:["cobblemon:aspear_berry","cobblemon:yache_berry","cobblemon:chilan_berry","cobblemon:oran_berry"], roots:["cobblemon:revival_herb"] },
-  { keys:["minecraft:swamp","minecraft:mangrove_swamp"], berries:["cobblemon:chesto_berry","cobblemon:kasib_berry","cobblemon:watmel_berry","cobblemon:durin_berry"], roots:["cobblemon:big_root","cobblemon:medicinal_leek"] },
-  { keys:["minecraft:ocean","minecraft:river","minecraft:beach","minecraft:deep_ocean","minecraft:warm_ocean","minecraft:cold_ocean","minecraft:frozen_ocean"], berries:["cobblemon:kelpsy_berry","cobblemon:watmel_berry","cobblemon:durin_berry","cobblemon:belue_berry","cobblemon:pamtre_berry"], roots:["cobblemon:kelpsy_berry","minecraft:beetroot"] },
-  { keys:["minecraft:nether","minecraft:nether_wastes","minecraft:basalt_deltas","minecraft:crimson_forest","minecraft:warped_forest","minecraft:soul_sand_valley"], berries:["cobblemon:haban_berry","cobblemon:roseli_berry","cobblemon:tamato_berry","cobblemon:spelon_berry","cobblemon:rabuta_berry","cobblemon:enigma_berry"], roots:["minecraft:glowstone_dust","minecraft:redstone","cobblemon:energy_root"] },
-  { keys:["minecraft:end","minecraft:the_end","minecraft:end_barrens","minecraft:end_midlands","minecraft:end_highlands","minecraft:small_end_islands"], berries:["cobblemon:lum_berry","cobblemon:enigma_berry","cobblemon:starf_berry","cobblemon:micle_berry"], roots:["minecraft:redstone","minecraft:glowstone_dust","cobblemon:revival_herb"] },
-  { keys:["minecraft:mushroom_island","minecraft:mushroom","minecraft:island"], berries:["cobblemon:wiki_berry","cobblemon:mago_berry","cobblemon:aguav_berry","cobblemon:kasib_berry","cobblemon:lum_berry"], roots:["cobblemon:big_root","cobblemon:kasib_berry"] },
-  { keys:["minecraft:cave","minecraft:lush_caves","minecraft:dripstone_caves","minecraft:deep_dark"], berries:["cobblemon:kasib_berry","cobblemon:colbur_berry","cobblemon:babiri_berry","cobblemon:roseli_berry","cobblemon:chilan_berry"], roots:["cobblemon:revival_herb","cobblemon:energy_root","minecraft:glowstone_dust"] },
-];
-
-// Block under Sniffer / drop location -> preferred berries/roots
+// ONLY block under Sniffer -> preferred berries/roots. No biome.
 const SNIFFER_BLOCK_MAP = [
   { keys:["minecraft:grass_block","minecraft:dirt","minecraft:grass_path","minecraft:coarse_dirt","minecraft:rooted_dirt"], berries:["cobblemon:oran_berry","cobblemon:cheri_berry","cobblemon:pecha_berry","cobblemon:leppa_berry"], roots:["minecraft:carrot","minecraft:potato","cobblemon:medicinal_leek"] },
   { keys:["minecraft:sand","minecraft:red_sand","minecraft:gravel"], berries:["cobblemon:tanga_berry","cobblemon:charti_berry","cobblemon:leppa_berry","cobblemon:rawst_berry"], roots:["minecraft:beetroot","cobblemon:energy_root"] },
@@ -71,11 +56,21 @@ const SNIFFER_BLOCK_MAP = [
   { keys:["minecraft:netherrack","minecraft:basalt","minecraft:blackstone"], berries:["cobblemon:haban_berry","cobblemon:roseli_berry","cobblemon:tamato_berry"], roots:["minecraft:glowstone_dust","minecraft:redstone"] },
   { keys:["minecraft:crimson_nylium","minecraft:warped_nylium"], berries:["cobblemon:enigma_berry","cobblemon:spelon_berry","cobblemon:rabuta_berry","cobblemon:kasib_berry"], roots:["minecraft:glowstone_dust","cobblemon:energy_root"] },
   { keys:["minecraft:soul_sand","minecraft:soul_soil"], berries:["cobblemon:kasib_berry","cobblemon:haban_berry","cobblemon:roseli_berry"], roots:["minecraft:redstone","minecraft:glowstone_dust"] },
-  { keys:["minecraft:end_stone","minecraft:purpur_block","minecraft:purpur_pillar"], berries:["cobblemon:lum_berry","cobblemon:enigma_berry","cobblemon:starf_berry"], roots:["minecraft:redstone","minecraft:glowstone_dust"] },
+  { keys:["minecraft:end_stone","minecraft:purpur_block","minecraft:purpur_pillar"], berries:["cobblemon:lum_berry","cobblemon:enigma_berry","cobblemon:starf_berry","cobblemon:micle_berry"], roots:["minecraft:redstone","minecraft:glowstone_dust","cobblemon:revival_herb"] },
   { keys:["minecraft:water","minecraft:kelp","minecraft:seagrass"], berries:["cobblemon:watmel_berry","cobblemon:kelpsy_berry","cobblemon:belue_berry","cobblemon:durin_berry"], roots:["minecraft:beetroot","cobblemon:kelpsy_berry"] },
   { keys:["minecraft:snow","minecraft:ice","minecraft:packed_ice","minecraft:blue_ice"], berries:["cobblemon:aspear_berry","cobblemon:yache_berry","cobblemon:chilan_berry"], roots:["cobblemon:revival_herb"] },
   // Cobblemon planted berry blocks underneath -> same berry
   { keys:["cobblemon:revival_herb"], berries:["cobblemon:revival_herb"], roots:["cobblemon:revival_herb"] },
+
+  // Nether wart block / piedra del End
+  { keys:["minecraft:nether_wart_block"], berries:["cobblemon:haban_berry","cobblemon:roseli_berry","cobblemon:kasib_berry","cobblemon:enigma_berry","cobblemon:tamato_berry"], roots:["minecraft:glowstone_dust","minecraft:redstone","cobblemon:energy_root","minecraft:nether_wart"] },
+  { keys:["minecraft:end_stone"], berries:["cobblemon:lum_berry","cobblemon:enigma_berry","cobblemon:starf_berry","cobblemon:micle_berry","cobblemon:chilan_berry"], roots:["minecraft:redstone","minecraft:glowstone_dust","cobblemon:revival_herb"] },
+
+  // Sculk ("skulk") variants
+  { keys:["minecraft:sculk","minecraft:sculk_catalyst","minecraft:sculk_vein","minecraft:sculk_sensor","minecraft:sculk_shrieker"], berries:["cobblemon:kasib_berry","cobblemon:colbur_berry","cobblemon:babiri_berry","cobblemon:roseli_berry","cobblemon:chilan_berry","cobblemon:enigma_berry"], roots:["minecraft:redstone","minecraft:glowstone_dust","cobblemon:revival_herb","cobblemon:energy_root"] },
+
+  // Bedrock
+  { keys:["minecraft:bedrock"], berries:["cobblemon:lum_berry","cobblemon:enigma_berry","cobblemon:starf_berry","cobblemon:micle_berry","cobblemon:kasib_berry","cobblemon:chilan_berry"], roots:["minecraft:redstone","minecraft:glowstone_dust","cobblemon:revival_herb","cobblemon:energy_root","cobblemon:big_root"] },
 ];
 
 function dimLoc(e) { return { dim: e?.dimension, loc: e?.location }; }
@@ -87,16 +82,9 @@ function isNearSniffer(dim, loc) {
   return false;
 }
 
-function getBiomeId(dim, loc) {
-  try { const b = dim.getBiome(loc); return String(b?.id || b?.name || b || "").toLowerCase(); } catch (e) { return ""; }
-}
-
+// ONLY block under Sniffer. No biome. `minecraft:...` + `cobblemon:...`.
 function blockBelowType(dim, loc) {
   try { const b = dim.getBlock({ x: loc.x, y: loc.y - 1, z: loc.z }); return (b?.typeId || "").toLowerCase(); } catch (e) { return ""; }
-}
-
-function blockAtType(dim, loc) {
-  try { const b = dim.getBlock({ x: loc.x, y: loc.y, z: loc.z }); return (b?.typeId || "").toLowerCase(); } catch (e) { return ""; }
 }
 
 function firstMatching(map, haystack) {
@@ -105,23 +93,18 @@ function firstMatching(map, haystack) {
 }
 
 function pickSnifferDrop(dim, loc) {
-  const biome = getBiomeId(dim, loc);
-  const below = blockBelowType(dim, loc) || blockAtType(dim, loc);
-  const haystack = `${biome} ${below}`;
-  const blockMatch = firstMatching(SNIFFER_BLOCK_MAP, haystack);
-  const biomeMatch = firstMatching(SNIFFER_BIOME_MAP, haystack);
+  const below = blockBelowType(dim, loc); // only block underneath Sniffer
+  const match = firstMatching(SNIFFER_BLOCK_MAP, below);
 
   // Raíces / revival herb / etc.
   if (Math.random() < SNIFFER_ROOT_CHANCE) {
-    const roots = (blockMatch?.roots || []).concat(biomeMatch?.roots || []).concat(SNIFFER_ROOTS);
+    const roots = (match?.roots || []).concat(SNIFFER_ROOTS);
     return pick(roots.length ? roots : SNIFFER_ROOTS);
   }
 
-  // Bayas por bloque sobre el que se encuentra primero, luego bioma, luego global.
-  const blockBerries = blockMatch?.berries || [];
-  const biomeBerries = biomeMatch?.berries || [];
-  if (blockBerries.length) return pick(blockBerries);
-  if (biomeBerries.length) return pick(biomeBerries);
+  // Bayas según bloque bajo el Sniffer. Luego global.
+  const berries = match?.berries || [];
+  if (berries.length) return pick(berries);
   return pick(SNIFFER_BERRIES);
 }
 

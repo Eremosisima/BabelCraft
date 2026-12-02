@@ -37,7 +37,7 @@ Reviewed `Cobblemon` source `assets/cobblemon/blockstates/<berry>.json`. Example
 
 **Not full:** doesn't change vanilla Sniffer behavior pack JSON; uses runtime drop replacement. No custom `minecraft:sniffer` variant. 
 
-## Sniffer raíces + bioma + bloque
+## Sniffer raíces + solo bloque bajo
 
 **Raíces / `revival herb`.** `SNIFFER_ROOTS`, `SNIFFER_ROOT_CHANCE=0.25`. `pickSnifferDrop`, `roots`. 
 - `cobblemon:revival_herb` ("revival herb" raíz Cobblemon)
@@ -48,24 +48,9 @@ Reviewed `Cobblemon` source `assets/cobblemon/blockstates/<berry>.json`. Example
 - `cobblemon:miracle_seed`
 - `cobblemon:ponigiri_beetroot`
 - `minecraft:carrot`, `minecraft:potato`, `minecraft:beetroot`
-- `minecraft:glowstone_dust`, `minecraft:redstone`
+- `minecraft:glowstone_dust`, `minecraft:redstone`, `minecraft:nether_wart`
 
-**Bayas diferentes por bioma.** `SNIFFER_BIOME_MAP`, `dim.getBiome`, `getBiomeId`. 
-- `minecraft:plains/meadow` -> oran/sitrus/leppa/cheri
-- `forest/birch/dark/grove/taiga` -> cheri/pecha/rawst/persim/oran/aspear/chople
-- `jungle/sparse/bamboo/mangrove` -> wiki/mago/aguav/iapapa/bluk/nanab/wepear/pinap/razz/chesto
-- `savanna` -> figy/tamato/sitrus/leppa
-- `desert/badlands/sand` -> leppa/rawst/tanga/charti/haban
-- `snowy/frozen/ice` -> aspear/yache/chilan/oran
-- `swamp/mangrove` -> chesto/kasib/watmel/durin
-- `ocean/river/beach` -> kelpsy/watmel/durin/belue/pamtre
-- `nether/basalt/crimson/warped/soul` -> haban/roseli/tamato/spelon/rabuta/enigma
-- `end` -> lum/enigma/starf/micle
-- `mushroom` -> wiki/mago/aguav/kasib/lum
-- `cave/lush/dripstone/deep_dark` -> kasib/colbur/babiri/roseli/chilan
-- `Cobblemon/Pokéverse` + `minecraft:*` + `cobblemon:*` combined haystack. 
-
-**Bayas según bloque sobre el que se encuentra.** `SNIFFER_BLOCK_MAP`, `blockBelowType`, `blockAtType`, `dim.getBlock`. 
+**ONLY block underneath Sniffer. No biome.** `SNIFFER_BLOCK_MAP`, `blockBelowType`, `dim.getBlock`. `minecraft:*` + `cobblemon:*` + Pokéverse. 
 - `minecraft:grass_block/dirt/podzol/moss/mud/clay` -> oran/cheri/pecha/leppa/wiki/mago/aguav/iapapa + roots
 - `minecraft:sand/red_sand/gravel` -> tanga/charti/leppa/rawst + beetroot/energy_root
 - `minecraft:mycelium/mushroom` -> kasib/lum/wiki/mago + big_root
@@ -76,13 +61,17 @@ Reviewed `Cobblemon` source `assets/cobblemon/blockstates/<berry>.json`. Example
 - `minecraft:end_stone/purpur` -> lum/enigma/starf + redstone/glowstone
 - `minecraft:water/kelp/seagrass` -> watmel/kelpsy/belue/durin + beetroot
 - `minecraft:snow/ice` -> aspear/yache/chilan + revival_herb
-- `cobblemon:revival_herb`. 
+- `cobblemon:revival_herb`
+- **`minecraft:nether_wart_block`** (verruga del inframundo) -> haban/roseli/kasib/enigma/tamato + glowstone/redstone/energy_root/`minecraft:nether_wart`
+- **`minecraft:end_stone`** (piedra del End) -> lum/enigma/starf/micle/chilan + redstone/glowstone/revival_herb
+- **`minecraft:sculk` / `minecraft:sculk_catalyst` / `minecraft:sculk_vein` / `minecraft:sculk_sensor` / `minecraft:sculk_shrieker`** ("skulk"/sculk) -> kasib/colbur/babiri/roseli/chilan/enigma + redstone/glowstone/revival_herb/energy_root
+- **`minecraft:bedrock`** -> lum/enigma/starf/micle/kasib/chilan + redstone/glowstone/revival_herb/energy_root/big_root
 
-Priority: block first, then biome, then global `SNIFFER_BERRIES`. `SNIFFER_LOOT`. **Not full** vanilla Sniffer loot tables. 
+Priority: raíces chance → bloque bajo → global `SNIFFER_BERRIES`. `SNIFFER_LOOT`. No biome. **Not full** vanilla Sniffer loot tables. 
 
 ## Custom recipes
 
-`CobbleverseBedrock/custom_recipes/campfire_pot.json`. `build_campfire_recipes.py` merges **Cobblemon 116 + custom 5 = 121**. 
+`CobbleverseBedrock/custom_recipes/campfire_pot.json`. `build_campfire_recipes.py` merges **Cobblemon 116 + custom = 127**. `applyRecipeEffects`. 
 
 Custom:
 - `custom_cheri_berry_fire_ember`

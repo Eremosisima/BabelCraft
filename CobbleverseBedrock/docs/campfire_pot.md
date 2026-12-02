@@ -10,13 +10,13 @@
 4. Form lists **all `CAMPFIRE_RECIPES`**.
 5. `nearHeatSource(block)` checks nearby `HEAT_BLOCKS` within radius 1.
 6. `hasIngredients` reads `minecraft:inventory`.
-7. `consumeIngredients`, `giveResult`.
-8. `seasoningTag`, `seasoningProcessors` preserved/displayed; full seasoning effects not implemented.
+7. `consumeIngredients`, `giveResult`, `applyRecipeEffects`.
+8. `seasoningTag`, `seasoningProcessors` preserved/displayed; `applyRecipeEffects` + custom `effects`. Full seasoning pipeline not implemented.
 9. Original `result`, `ingredients`, `category` used. `minecraft:*` + `cobblemon:*` items. 
 
 **Heat:** `minecraft:fire`, `soul_fire`, `campfire`, `soul_campfire`, `lava`, `magma_block`, `furnace`, `lit_furnace`, `blast_furnace`, `smoker`, `cobblemon:campfire`, `cobblemon:campfire_pot_*`.
 
-**Recipes:** `build_campfire_recipes.py` scans `data/cobblemon/recipe/campfire_pot`; generated `scripts/campfire_recipes.js` + `.json`. Cobblemon 1.7.3 merged currently **116**. 
+**Recipes:** `build_campfire_recipes.py` scans `data/cobblemon/recipe/campfire_pot` + `custom_recipes`; generated `scripts/campfire_recipes.js` + `.json`. Cobblemon 1.7.3 **116 + custom = 127**. See `docs/cooking_recipes.md`. 
 
 **`cojin`:** no `cobblemon:cojin` found in Cobblemon 1.7.3. Not invented; `cobblemon:cojin` attempted first, then `cobbleverse:cojin`, `minecraft:cojin`, `minecraft:armor_stand`.
 
