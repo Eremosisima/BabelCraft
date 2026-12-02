@@ -16,6 +16,21 @@ babelcraft convert MiMod.jar -o salida
 
 ---
 
+## Proyecto independiente: CobbleverseBedrock
+
+**Nuevo proyecto** `CobbleverseBedrock/` (independiente del conversor Java→Bedrock). Port adaptado de Cobbleverse usando BP/RP generado + Script API. 
+
+- Conversor Java→Bedrock en segundo plano. 
+- Fuentes seguras: Cobblemon/Cobbleverse, Pokémon Showdown, PokéRogue, `pkmn/engine`, Pokemon-Essentials (revisar licencia), Bedrock Script API, datos generados. No GBA/NDS/PRET. 
+- `CobbleverseBedrock/build.py`, `build_campfire_recipes.py`. 
+- Batalla `scripts/battle.js`: **2vs2** + **3vs3 scaffold**, Mega/Z/Dynamax/Gigantamax/Tera, evolución adapted. 
+- **Campfire pot**: `scripts/campfire_pot.js`, `scripts/campfire_recipes.js`, click → `cojin` + form + `nearHeatSource` + todas las recetas `cobblemon:cooking_pot_shapeless`. 
+- Docs: `CobbleverseBedrock/README.md`, `docs/battle_sources.md`, `docs/campfire_pot.md`. 
+
+`py CobbleverseBedrock/build.py` → `CobbleverseBedrock/build/cobbleverse_bedrock.mcaddon`.
+
+---
+
 ## Por qué existe
 
 Los conversores que hay suelen dejar fuera dos cosas:

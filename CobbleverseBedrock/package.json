@@ -1,0 +1,10 @@
+﻿{
+  "name": "cobbleverse-bedrock",
+  "version": "0.1.0",
+  "description": "Independent Cobbleverse Bedrock port: adapted Script API + Cobblemon data + campfire pot",
+  "license": "MIT",
+  "scripts": {
+    "build": "py CobbleverseBedrock/build.py",
+    "recipes": "py CobbleverseBedrock/build_campfire_recipes.py"
+  }
+}

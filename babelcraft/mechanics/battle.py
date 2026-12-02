@@ -1,14 +1,13 @@
 """Cobblemon battle mechanics -> Bedrock Script API.
 
 Best-effort, adapted implementation. NOT a full Pokémon Showdown port.
-Sources reviewed (open source, MIT / etc.; see docs/battle_sources.md):
+Sources reviewed (open source, permissive / review license; see docs/battle_sources.md):
 - Cobblemon (CobblemonTeam/Cobblemon / cable-mc Cobblemon) — uses Pokémon Showdown gen9 engine internally.
 - smogon/pokemon-showdown — singles/doubles/triples/multi/freeforall, dynamax/gigantamax, terastallize.
-- pret/pokeemerald, pret/pokecrystal, pret/pokediamond, pret/pokeplatinum — GBA/NDS original logic.
-- rh-hideout/pokeemerald-expansion — Gigantamax/Tera etc.
 - pkmn/engine — minimal complete battle simulation engine, single/double.
 - pagefaultgames/pokerogue — SpeciesFormChange, FormChangePhase, EvolutionPhase, MegaEvolutionAccessModifier, GigantamaxAccessModifier, TerastallizeAccessModifier, EvolutionItemModifier.
 - REA — inspect Cobblemon jar where source unavailable.
+- Safe sources only; no unsafe ROMs or disassemblies.
 
 This module emits `scripts/battle.js`, `scripts/pokemon_data.json`.
 """
@@ -69,7 +68,7 @@ GMAX_MOVE = {
 ACTION_KEYWORDS = ["mega", "zmove", "ultra", "dynamax", "gigantamax", "terastalize", "terastallize"]
 
 BATTLE_JS = r'''// BabelCraft Cobblemon Battle Engine (adapted, not full Showdown)
-// Sources: Cobblemon(+Showdown gen9), Pokémon Showdown, PRET GBA/NDS, pkmn/engine, PokéRogue.
+// Sources: Cobblemon(+Showdown gen9), Pokémon Showdown, pkmn/engine, PokéRogue. Safe sources only.
 // 2vs2 doubles now. 3vs3 triples scaffold. NOT full Pokémon battle parity.
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
@@ -591,7 +590,7 @@ class CobblemonBattleConverter:
         pokemon = _extract_pokemon_data(ctx.mod)
         ctx.writer.bp_json("scripts/pokemon_data.json", {
             "format_version": 1,
-            "source": "Cobblemon data/cobblemon/species + Pokémon Showdown + PokéRogue + REA + PRET",
+            "source": "Cobblemon data/cobblemon/species + Pokémon Showdown + PokéRogue + REA + pkmn/engine",
             "count": len(pokemon),
             "pokemon": pokemon,
         })
